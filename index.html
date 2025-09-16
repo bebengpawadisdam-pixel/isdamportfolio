@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio SPA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+
+    section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease-in-out;
+    }
+    section.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <header class="fixed w-full bg-white shadow-md z-50">
+    <div class="container mx-auto flex justify-between items-center p-4">
+
+      <h1 class="text-2xl font-bold text-indigo-600">MyPortfolio</h1>
+
+      <nav class="hidden md:flex space-x-6">
+        <a href="#home" class="nav-link text-gray-700 hover:text-indigo-600">Home</a>
+        <a href="#about" class="nav-link text-gray-700 hover:text-indigo-600">About</a>
+        <a href="#projects" class="nav-link text-gray-700 hover:text-indigo-600">Projects</a>
+        <a href="#contact" class="nav-link text-gray-700 hover:text-indigo-600">Contact</a>
+      </nav>
+
+      <button id="menu-btn" class="md:hidden text-gray-700 focus:outline-none">
+        
+      </button>
+
+    </div>
+  </header>
+
+  <main class="pt-20 space-y-20">
+
+    <section id="home" class="active min-h-screen flex flex-col items-center justify-center text-center">
+      <h2 class="text-4xl font-bold text-indigo-600 mb-4">Welcome to My Portfolio</h2>
+      <p class="text-lg text-gray-600 mb-6">I’m a passionate developer ready to build amazing things!</p>
+      <img src="https://via.placeholder.com/150" alt="Profile" class="rounded-full shadow-lg mb-6">
+      <a href="#about" class="px-6 py-3 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700">Learn More</a>
+    </section>
+
+    <section id="about" class="min-h-screen container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-indigo-600 mb-6">Hello I'm bebeng</h2>
+      <p class="mb-4">I’m a developer with experience in building responsive websites and applications.</p>
+      <h3 class="font-semibold text-lg">Skill</h3>
+      <ul class="list-disc pl-6 mb-4">
+        <li>problem solving</li>
+        <li>time management</li>
+        <li>critical thinking</li>
+      </ul>
+      <h3 class="font-semibold text-lg">Work Experience Timeline:</h3>
+      <p class="mb-4">2021-2025 - Present: mang inasal service crew</p>
+      <h3 class="font-semiboldtext-lg">Education Background:</h3>
+      <p>DT-INFO ZPPSU</p>
+    </section>
+
+    <section id="projects" class="min-h-screen container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-indigo-600 mb-6">Projects</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="p-6 border rounded-lg shadow hover:shadow-lg">
+          <h3 class="font-semibold">Project 1</h3>
+          <p class="text-gray-600">First week of next month I will markiting district 1</p>
+        </div>
+        <div class="p-6 border rounded-lg shadow hover:shadow-lg">
+          <h3 class="font-semibold">Project 2</h3>
+          <p class="text-gray-600">second week of month I wiil markiting district 2  </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="min-h-screen container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-indigo-600 mb-6">Contact Me</h2>
+      <p class="mb-4">I like about your project- reach out!</p>
+      <form class="space-y-4 max-w-md">
+        <input type="text" placeholder="your name" class="w-full p-3 border rounded-lg">
+        <input type="email" placeholder="your email." class="w-full p-3 border rounded-lg">
+        <textarea placeholder="Your Message" class="w-full p-3 border rounded-lg"></textarea>
+        <button class="px-6 py-3 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+
+    document.getElementById("menu-btn").addEventListener("click", () => {
+      document.getElementById("0993464107").classList.toggle("hidden");
+    });
+
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    function activateSection(id) {
+      sections.forEach(sec => sec.classList.remove("active"));
+      document.querySelector(id).classList.add("active");
+
+      navLinks.forEach(link => link.classList.remove("text-indigo-600", "font-bold"));
+      document.querySelector(a[href="${id}"]).classList.add("text-indigo-600", "font-bold");
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        const id = link.getAttribute("href");
+        activateSection(id);
+        document.querySelector(id).scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  </script>
+
+</body>
+</html>
